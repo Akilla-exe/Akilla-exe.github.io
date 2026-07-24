@@ -171,9 +171,23 @@
   .status .pulse{width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 0 0 rgba(80,250,123,.55);animation:pulse 2.2s infinite}
   @keyframes pulse{70%{box-shadow:0 0 0 8px rgba(80,250,123,0)}100%{box-shadow:0 0 0 0 rgba(80,250,123,0)}}
 
-  /* github stats */
-  .stats-imgs{display:flex;gap:16px;flex-wrap:wrap;justify-content:center}
-  .stats-imgs img{max-width:100%;height:auto;border-radius:12px;border:1px solid var(--line)}
+  /* github stats (nativos, via API pública do GitHub) */
+  .stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+  @media(max-width:680px){.stats-grid{grid-template-columns:repeat(2,1fr)}}
+  .stat{
+    background:var(--surface);border:1px solid var(--line);border-radius:12px;
+    padding:24px 16px;text-align:center;transition:border-color .3s,transform .3s;
+  }
+  .stat:hover{border-color:var(--purple);transform:translateY(-3px)}
+  .stat .num{font-family:var(--display);font-size:2.1rem;font-weight:700;color:var(--purple);line-height:1}
+  .stat .lab{font-family:var(--mono);font-size:.74rem;color:var(--muted);margin-top:9px;letter-spacing:.06em}
+  .langs{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:20px}
+  .lang{
+    font-family:var(--mono);font-size:.82rem;padding:6px 13px;border-radius:8px;
+    background:var(--surface-2);border:1px solid var(--line);color:#d4d7ee;
+    display:inline-flex;align-items:center;gap:8px;
+  }
+  .lang .dot2{width:9px;height:9px;border-radius:50%;flex-shrink:0}
 
   /* reveal */
   .reveal{opacity:0;transform:translateY(20px);transition:opacity .6s ease,transform .6s ease}
@@ -278,10 +292,13 @@
       <div class="sec-tag">// activity</div>
       <div class="sec-title">GitHub</div>
     </div>
-    <div class="stats-imgs reveal">
-      <img loading="lazy" src="https://github-readme-stats.vercel.app/api?username=Akilla-exe&show_icons=true&hide_border=true&theme=dracula&include_all_commits=true&count_private=true&bg_color=282a36&title_color=bd93f9&icon_color=8be9fd" alt="Estatísticas de Akilla no GitHub" />
-      <img loading="lazy" src="https://github-readme-stats.vercel.app/api/top-langs/?username=Akilla-exe&layout=compact&hide_border=true&theme=dracula&langs_count=8&bg_color=282a36&title_color=bd93f9" alt="Linguagens mais usadas" />
+    <div class="stats-grid reveal">
+      <div class="stat"><div class="num" id="st-repos">·</div><div class="lab">repositórios</div></div>
+      <div class="stat"><div class="num" id="st-followers">·</div><div class="lab">seguidores</div></div>
+      <div class="stat"><div class="num" id="st-following">·</div><div class="lab">seguindo</div></div>
+      <div class="stat"><div class="num" id="st-since">·</div><div class="lab">desde</div></div>
     </div>
+    <div class="langs reveal" id="ghlangs"></div>
   </section>
 
   <section id="projetos" class="wrap">
@@ -367,6 +384,47 @@
     reveals.forEach(function(n,i){ n.style.transitionDelay=(i%4*60)+'ms'; io.observe(n); });
     setTimeout(showAll, 2600);
   } else { showAll(); }
+})();
+
+// Estatísticas do GitHub — direto da API pública, sem serviço de terceiro
+(function(){
+  var USER = 'Akilla-exe';
+  function setTxt(id, v){ var e = document.getElementById(id); if(e) e.textContent = v; }
+
+  fetch('https://api.github.com/users/' + USER)
+    .then(function(r){ if(!r.ok) throw new Error(r.status); return r.json(); })
+    .then(function(d){
+      setTxt('st-repos', d.public_repos);
+      setTxt('st-followers', d.followers);
+      setTxt('st-following', d.following);
+      setTxt('st-since', new Date(d.created_at).getFullYear());
+    })
+    .catch(function(){
+      ['st-repos','st-followers','st-following','st-since'].forEach(function(id){ setTxt(id, '–'); });
+    });
+
+  fetch('https://api.github.com/users/' + USER + '/repos?per_page=100&sort=updated')
+    .then(function(r){ if(!r.ok) throw new Error(r.status); return r.json(); })
+    .then(function(repos){
+      if(!Array.isArray(repos)) return;
+      var counts = {};
+      repos.forEach(function(r){ if(r && r.language){ counts[r.language] = (counts[r.language] || 0) + 1; } });
+      var top = Object.keys(counts).sort(function(a,b){ return counts[b] - counts[a]; }).slice(0, 8);
+      var box = document.getElementById('ghlangs');
+      if(!box || !top.length) return;
+      var colors = ['var(--purple)','var(--green)','var(--cyan)','var(--pink)','var(--orange)'];
+      top.forEach(function(lang, i){
+        var span = document.createElement('span');
+        span.className = 'lang';
+        var dot = document.createElement('span');
+        dot.className = 'dot2';
+        dot.style.background = colors[i % colors.length];
+        span.appendChild(dot);
+        span.appendChild(document.createTextNode(lang));
+        box.appendChild(span);
+      });
+    })
+    .catch(function(){});
 })();
 </script>
 </body>
