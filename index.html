@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Akilla — Engenharia de Agentes de IA</title>
+<meta name="description" content="Akilla — desenvolvedor JavaScript migrando para IA. Agentes autônomos, automação com n8n, OSINT e prospecção com Python + IA." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --bg:#191a21; --surface:#282a36; --surface-2:#21222c; --line:#343746;
+    --text:#f8f8f2; --muted:#6272a4;
+    --purple:#bd93f9; --green:#50fa7b; --cyan:#8be9fd; --pink:#ff79c6; --orange:#ffb86c; --red:#ff5555;
+    --display:'Space Grotesk',system-ui,sans-serif;
+    --body:'Inter',system-ui,sans-serif;
+    --mono:'JetBrains Mono',ui-monospace,monospace;
+    --maxw:1080px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    background:var(--bg); color:var(--text); font-family:var(--body);
+    line-height:1.6; -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  a{color:inherit;text-decoration:none}
+  ::selection{background:var(--purple);color:var(--bg)}
+
+  /* ambient glow */
+  body::before{
+    content:""; position:fixed; inset:0; z-index:-1; pointer-events:none;
+    background:
+      radial-gradient(600px 400px at 80% -5%, rgba(189,147,249,.14), transparent 70%),
+      radial-gradient(500px 400px at 0% 30%, rgba(139,233,253,.08), transparent 70%),
+      radial-gradient(600px 500px at 100% 100%, rgba(255,121,198,.07), transparent 70%);
+  }
+
+  .wrap{max-width:var(--maxw);margin:0 auto;padding-left:24px;padding-right:24px}
+
+  /* nav */
+  nav{
+    position:sticky;top:0;z-index:50;
+    backdrop-filter:blur(10px);
+    background:rgba(25,26,33,.72);
+    border-bottom:1px solid var(--line);
+  }
+  .nav-inner{display:flex;align-items:center;justify-content:space-between;height:64px}
+  .brand{font-family:var(--mono);font-weight:700;font-size:1.05rem;letter-spacing:.02em}
+  .brand .dot{color:var(--green)}
+  .nav-links{display:flex;gap:28px;align-items:center}
+  .nav-links a{font-size:.9rem;color:var(--muted);transition:color .2s}
+  .nav-links a:hover{color:var(--text)}
+  .btn{
+    font-family:var(--mono);font-size:.85rem;font-weight:500;
+    padding:9px 16px;border-radius:8px;border:1px solid var(--line);
+    display:inline-flex;align-items:center;gap:8px;transition:.2s;white-space:nowrap;
+  }
+  .btn-ghost:hover{border-color:var(--purple);color:var(--purple)}
+  .btn-solid{background:var(--purple);color:var(--bg);border-color:var(--purple);font-weight:600}
+  .btn-solid:hover{background:#cba6ff;box-shadow:0 8px 24px -8px rgba(189,147,249,.6)}
+  @media(max-width:720px){.nav-links a:not(.btn){display:none}}
+
+  /* hero */
+  .hero{padding:76px 0 64px;display:grid;grid-template-columns:1fr 1.05fr;gap:48px;align-items:center}
+  @media(max-width:900px){.hero{grid-template-columns:1fr;padding:48px 0 40px}}
+  .eyebrow{
+    font-family:var(--mono);font-size:.8rem;color:var(--cyan);
+    text-transform:uppercase;letter-spacing:.18em;margin-bottom:20px;
+    display:flex;align-items:center;gap:10px;
+  }
+  .eyebrow::before{content:"";width:28px;height:1px;background:var(--cyan)}
+  h1{
+    font-family:var(--display);font-weight:700;font-size:clamp(2.6rem,6vw,4.2rem);
+    line-height:1.02;letter-spacing:-.02em;margin-bottom:20px;
+  }
+  h1 .grad{
+    background:linear-gradient(100deg,var(--purple),var(--pink) 60%,var(--cyan));
+    -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
+  }
+  .lead{font-size:1.12rem;color:#c8cae0;max-width:44ch;margin-bottom:32px}
+  .lead b{color:var(--text);font-weight:600}
+  .hero-cta{display:flex;gap:14px;flex-wrap:wrap}
+
+  /* terminal */
+  .term{
+    background:var(--surface-2);border:1px solid var(--line);border-radius:14px;
+    box-shadow:0 30px 80px -30px rgba(0,0,0,.8);overflow:hidden;
+  }
+  .term-bar{
+    display:flex;align-items:center;gap:8px;padding:12px 16px;
+    background:var(--surface);border-bottom:1px solid var(--line);
+  }
+  .term-bar .lamp{width:12px;height:12px;border-radius:50%}
+  .lamp.r{background:var(--red)} .lamp.y{background:var(--orange)} .lamp.g{background:var(--green)}
+  .term-bar .path{margin-left:8px;font-family:var(--mono);font-size:.78rem;color:var(--muted)}
+  .term-body{
+    font-family:var(--mono);font-size:.9rem;line-height:1.75;
+    padding:20px;min-height:280px;white-space:pre-wrap;word-break:break-word;
+  }
+  @media(max-width:480px){.term-body{font-size:.78rem;padding:16px}}
+  .cy{color:var(--cyan)} .pu{color:var(--purple)} .gr{color:var(--green)}
+  .pk{color:var(--pink)} .or{color:var(--orange)} .mut{color:var(--muted)} .tx{color:var(--text)}
+  .cursor{display:inline-block;width:9px;height:1.05em;background:var(--green);
+    vertical-align:-2px;animation:blink 1s steps(1) infinite}
+  @keyframes blink{50%{opacity:0}}
+
+  /* sections */
+  section{padding:38px 0}
+  .sec-head{margin-bottom:28px;max-width:600px}
+  .sec-tag{font-family:var(--mono);font-size:.8rem;color:var(--muted);letter-spacing:.14em;text-transform:uppercase}
+  .sec-title{font-family:var(--display);font-weight:700;font-size:clamp(1.7rem,4vw,2.4rem);letter-spacing:-.02em;margin-top:12px}
+
+  /* capability cards */
+  .cards{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+  @media(max-width:680px){.cards{grid-template-columns:1fr}}
+  .card{
+    background:var(--surface);border:1px solid var(--line);border-radius:14px;
+    padding:26px;position:relative;overflow:hidden;transition:transform .3s,border-color .3s;
+  }
+  .card::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--ac)}
+  .card:hover{transform:translateY(-4px);border-color:var(--ac)}
+  .card .ic{font-family:var(--mono);font-size:.82rem;color:var(--ac);letter-spacing:.06em;margin-bottom:14px}
+  .card h3{font-family:var(--display);font-size:1.28rem;font-weight:600;margin-bottom:10px}
+  .card p{color:#b6b9d4;font-size:.96rem}
+
+  /* stack */
+  .stack-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  @media(max-width:680px){.stack-grid{grid-template-columns:1fr}}
+  .stack-row{
+    display:flex;align-items:center;gap:16px;padding:16px 20px;
+    background:var(--surface);border:1px solid var(--line);border-radius:12px;
+  }
+  .stack-row .k{font-family:var(--mono);font-size:.78rem;color:var(--muted);min-width:104px;letter-spacing:.05em}
+  .chips{display:flex;flex-wrap:wrap;gap:8px}
+  .chip{font-family:var(--mono);font-size:.8rem;padding:4px 10px;border-radius:6px;
+    background:var(--surface-2);border:1px solid var(--line);color:#d4d7ee}
+
+  /* projects empty state */
+  .empty{
+    border:1px dashed var(--line);border-radius:14px;padding:44px 28px;text-align:center;
+    background:linear-gradient(180deg,rgba(40,42,54,.5),transparent);
+  }
+  .empty .blip{font-family:var(--mono);color:var(--green);font-size:.85rem;margin-bottom:14px}
+  .empty h3{font-family:var(--display);font-size:1.4rem;font-weight:600;margin-bottom:10px}
+  .empty p{color:var(--muted);max-width:46ch;margin:0 auto}
+
+  /* contact */
+  .cta{
+    text-align:center;background:var(--surface);border:1px solid var(--line);
+    border-radius:18px;padding:56px 28px;position:relative;overflow:hidden;
+  }
+  .cta::after{content:"";position:absolute;inset:0;
+    background:radial-gradient(500px 200px at 50% 0%,rgba(189,147,249,.16),transparent 70%);pointer-events:none}
+  .cta h2{font-family:var(--display);font-size:clamp(1.8rem,4.5vw,2.6rem);font-weight:700;letter-spacing:-.02em;margin-bottom:14px}
+  .cta p{color:#c2c5df;max-width:48ch;margin:0 auto 28px}
+
+  footer{border-top:1px solid var(--line);padding:36px 0;margin-top:20px}
+  .foot-inner{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
+  .quote{font-family:var(--mono);font-size:.85rem;color:var(--muted);font-style:italic;max-width:52ch}
+  .quote b{color:#9aa0c9;font-style:normal}
+
+  /* profile chip */
+  .profile{display:flex;align-items:center;gap:14px;margin-bottom:26px}
+  .avatar{width:54px;height:54px;border-radius:50%;border:2px solid var(--line);object-fit:cover;background:var(--surface);flex-shrink:0}
+  .profile .who{font-family:var(--mono);font-size:.86rem;line-height:1.4}
+  .profile .who b{color:var(--text);font-weight:600}
+  .status{display:inline-flex;align-items:center;gap:7px;font-family:var(--mono);font-size:.72rem;color:var(--green);
+    background:rgba(80,250,123,.08);border:1px solid rgba(80,250,123,.3);padding:2px 9px;border-radius:99px;margin-top:5px}
+  .status .pulse{width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 0 0 rgba(80,250,123,.55);animation:pulse 2.2s infinite}
+  @keyframes pulse{70%{box-shadow:0 0 0 8px rgba(80,250,123,0)}100%{box-shadow:0 0 0 0 rgba(80,250,123,0)}}
+
+  /* github stats */
+  .stats-imgs{display:flex;gap:16px;flex-wrap:wrap;justify-content:center}
+  .stats-imgs img{max-width:100%;height:auto;border-radius:12px;border:1px solid var(--line)}
+
+  /* reveal */
+  .reveal{opacity:0;transform:translateY(20px);transition:opacity .6s ease,transform .6s ease}
+  .reveal.in{opacity:1;transform:none}
+  @media(prefers-reduced-motion:reduce){
+    .reveal{opacity:1;transform:none;transition:none}
+    .cursor{animation:none}
+    html{scroll-behavior:auto}
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap nav-inner">
+    <div class="brand">akilla<span class="dot">.</span></div>
+    <div class="nav-links">
+      <a href="#faco">O que eu faço</a>
+      <a href="#stack">Stack</a>
+      <a href="#projetos">Projetos</a>
+      <a class="btn btn-ghost" href="https://github.com/Akilla-exe" target="_blank" rel="noopener">GitHub →</a>
+    </div>
+  </div>
+</nav>
+
+<header class="wrap hero">
+  <div>
+    <div class="profile">
+      <img class="avatar" src="https://github.com/Akilla-exe.png" alt="Foto de Akilla" onerror="this.style.display='none'" />
+      <div class="who">
+        <b>Akilla</b><br />
+        <span class="status"><span class="pulse"></span> disponível para oportunidades</span>
+      </div>
+    </div>
+    <div class="eyebrow">Engenharia de Agentes de IA</div>
+    <h1>Eu construo <span class="grad">agentes</span> que fazem o trabalho.</h1>
+    <p class="lead">Desenvolvedor <b>JavaScript</b> migrando para <b>IA</b>. Projeto agentes autônomos que raciocinam, chamam ferramentas e entregam resultado — de <b>OSINT</b> a <b>prospecção</b> qualificada.</p>
+    <div class="hero-cta">
+      <a class="btn btn-solid" href="https://github.com/Akilla-exe" target="_blank" rel="noopener">Ver meu GitHub</a>
+      <a class="btn btn-ghost" href="#faco">O que eu faço →</a>
+    </div>
+  </div>
+
+  <div class="term" aria-hidden="true">
+    <div class="term-bar">
+      <span class="lamp r"></span><span class="lamp y"></span><span class="lamp g"></span>
+      <span class="path">akilla@agent — prospeccao.py</span>
+    </div>
+    <div class="term-body" id="term"></div>
+  </div>
+</header>
+
+<main>
+  <section id="faco" class="wrap">
+    <div class="sec-head reveal">
+      <div class="sec-tag">// capabilities</div>
+      <div class="sec-title">O que eu faço</div>
+    </div>
+    <div class="cards">
+      <div class="card reveal" style="--ac:var(--purple)">
+        <div class="ic">agentes.ia</div>
+        <h3>Agentes autônomos</h3>
+        <p>Orquestração com LangChain e LangGraph: planejamento, uso de ferramentas e memória para resolver tarefas de ponta a ponta.</p>
+      </div>
+      <div class="card reveal" style="--ac:var(--green)">
+        <div class="ic">automacao.n8n</div>
+        <h3>Automação com n8n</h3>
+        <p>Workflows que conectam IA, APIs e webhooks — do gatilho ao resultado, sem intervenção manual.</p>
+      </div>
+      <div class="card reveal" style="--ac:var(--cyan)">
+        <div class="ic">osint.recon</div>
+        <h3>OSINT</h3>
+        <p>Coleta, enriquecimento e análise de dados públicos para transformar informação dispersa em inteligência acionável.</p>
+      </div>
+      <div class="card reveal" style="--ac:var(--pink)">
+        <div class="ic">prospeccao.ia</div>
+        <h3>Prospecção com IA</h3>
+        <p>Pipelines em Python que captam, enriquecem e qualificam leads com LLMs — mais alcance, menos trabalho repetitivo.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="stack" class="wrap">
+    <div class="sec-head reveal">
+      <div class="sec-tag">// toolbox</div>
+      <div class="sec-title">Stack</div>
+    </div>
+    <div class="stack-grid">
+      <div class="stack-row reveal"><span class="k">linguagens</span>
+        <div class="chips"><span class="chip">JavaScript</span><span class="chip">Python</span><span class="chip">Node.js</span></div></div>
+      <div class="stack-row reveal"><span class="k">ia &amp; agentes</span>
+        <div class="chips"><span class="chip">LangChain</span><span class="chip">LangGraph</span><span class="chip">OpenAI</span><span class="chip">RAG</span></div></div>
+      <div class="stack-row reveal"><span class="k">automação</span>
+        <div class="chips"><span class="chip">n8n</span><span class="chip">APIs</span><span class="chip">Webhooks</span></div></div>
+      <div class="stack-row reveal"><span class="k">ferramentas</span>
+        <div class="chips"><span class="chip">Git</span><span class="chip">VS Code</span><span class="chip">Linux</span></div></div>
+    </div>
+  </section>
+
+  <section id="atividade" class="wrap">
+    <div class="sec-head reveal">
+      <div class="sec-tag">// activity</div>
+      <div class="sec-title">GitHub</div>
+    </div>
+    <div class="stats-imgs reveal">
+      <img loading="lazy" src="https://github-readme-stats.vercel.app/api?username=Akilla-exe&show_icons=true&hide_border=true&theme=dracula&include_all_commits=true&count_private=true&bg_color=282a36&title_color=bd93f9&icon_color=8be9fd" alt="Estatísticas de Akilla no GitHub" />
+      <img loading="lazy" src="https://github-readme-stats.vercel.app/api/top-langs/?username=Akilla-exe&layout=compact&hide_border=true&theme=dracula&langs_count=8&bg_color=282a36&title_color=bd93f9" alt="Linguagens mais usadas" />
+    </div>
+  </section>
+
+  <section id="projetos" class="wrap">
+    <div class="sec-head reveal">
+      <div class="sec-tag">// building</div>
+      <div class="sec-title">Projetos</div>
+    </div>
+    <div class="empty reveal">
+      <div class="blip">⚡ deploy em andamento</div>
+      <h3>Os primeiros agentes estão saindo do forno.</h3>
+      <p>Projetos de agentes de IA e prospecção automatizada chegam em breve por aqui. Enquanto isso, o código vive no GitHub.</p>
+    </div>
+  </section>
+
+  <section class="wrap">
+    <div class="cta reveal">
+      <h2>Vamos construir algo?</h2>
+      <p>Aberto a oportunidades em IA e engenharia de agentes. Dá uma olhada no que estou fazendo.</p>
+      <a class="btn btn-solid" href="https://github.com/Akilla-exe" target="_blank" rel="noopener">github.com/Akilla-exe →</a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot-inner">
+    <div class="brand">akilla<span class="dot">.</span></div>
+    <div class="quote">"The best way to predict the future is to invent it." — <b>Alan Kay</b></div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var el = document.getElementById('term');
+  var lines = [
+    [['akilla@agent','cy'],[' ~ % ','mut'],['run prospeccao.py','tx']],
+    [['> ','pu'],['agente inicializado ','tx'],['(LangGraph)','mut']],
+    [['· ','mut'],['fontes públicas ','tx'],['(OSINT)','cy'],[' ... ','mut'],['ok','gr']],
+    [['· ','mut'],['enriquecendo dados ','tx'],['... ','mut'],['ok','gr']],
+    [['· ','mut'],['qualificando com LLM ','tx'],['(OpenAI)','pu'],[' ... ','mut'],['ok','gr']],
+    [['> ','pu'],['42 leads qualificados ','tx'],['→ n8n','gr']],
+    [['✓ ','gr'],['concluído em 3.7s','tx']]
+  ];
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  function cursor(){var c=document.createElement('span');c.className='cursor';return c;}
+
+  if(reduce){
+    lines.forEach(function(line){
+      var div=document.createElement('div');
+      line.forEach(function(t){var s=document.createElement('span');s.className=t[1];s.textContent=t[0];div.appendChild(s);});
+      el.appendChild(div);
+    });
+    el.appendChild(cursor());
+    return;
+  }
+
+  var li=0;
+  function typeLine(){
+    if(li>=lines.length){el.appendChild(cursor());return;}
+    var line=lines[li], div=document.createElement('div'); el.appendChild(div);
+    var ti=0;
+    function typeToken(){
+      if(ti>=line.length){li++;setTimeout(typeLine,line===lines[0]?260:150);return;}
+      var tok=line[ti], span=document.createElement('span'); span.className=tok[1]; div.appendChild(span);
+      var text=tok[0], ci=0;
+      (function typeChar(){
+        if(ci>=text.length){ti++;typeToken();return;}
+        span.textContent+=text.charAt(ci++);
+        setTimeout(typeChar, 14 + Math.random()*22);
+      })();
+    }
+    typeToken();
+  }
+  setTimeout(typeLine, 500);
+
+  // scroll reveal (com rede de segurança: nunca deixa conteúdo invisível)
+  var reveals = document.querySelectorAll('.reveal');
+  function showAll(){ reveals.forEach(function(n){ n.classList.add('in'); }); }
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(entries){
+      entries.forEach(function(e){ if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);} });
+    },{threshold:.06, rootMargin:'0px 0px -8% 0px'});
+    reveals.forEach(function(n,i){ n.style.transitionDelay=(i%4*60)+'ms'; io.observe(n); });
+    setTimeout(showAll, 2600);
+  } else { showAll(); }
+})();
+</script>
+</body>
+</html>
