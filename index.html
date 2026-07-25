@@ -250,8 +250,8 @@
       </div>
     </div>
     <div class="eyebrow">Engenharia de Agentes de IA</div>
-    <h1>Eu construo <span class="grad">agentes</span> que fazem o trabalho.</h1>
-    <p class="lead">Desenvolvedor <b>JavaScript</b> migrando para <b>IA</b>. Projeto agentes autônomos que raciocinam, chamam ferramentas e entregam resultado — de <b>OSINT</b> a <b>prospecção</b> qualificada.</p>
+    <h1>Automação e <span class="grad">agentes de IA</span> que resolvem problema real.</h1>
+    <p class="lead">Vim do <b>JavaScript</b> e mergulhei em <b>IA</b>. Construo agentes e pipelines em <b>Python</b> que coletam, cruzam e qualificam dados — tipo o sistema que usei pra mapear e priorizar <b>36 empresas</b> de um setor inteiro.</p>
     <div class="hero-cta">
       <a class="btn btn-solid" href="https://github.com/Akilla-exe" target="_blank" rel="noopener">Ver meu GitHub</a>
       <a class="btn btn-ghost" href="#faco">O que eu faço →</a>
@@ -261,7 +261,7 @@
   <div class="term" aria-hidden="true">
     <div class="term-bar">
       <span class="lamp r"></span><span class="lamp y"></span><span class="lamp g"></span>
-      <span class="path">akilla@agent — prospeccao.py</span>
+      <span class="path">akilla@agent — prospeccao_reefer.py</span>
     </div>
     <div class="term-body" id="term"></div>
   </div>
@@ -291,8 +291,8 @@
       </div>
       <div class="card reveal" style="--ac:var(--pink)">
         <div class="ic">prospeccao.ia</div>
-        <h3>Prospecção com IA</h3>
-        <p>Pipelines em Python que captam, enriquecem e qualificam leads com LLMs — mais alcance, menos trabalho repetitivo.</p>
+        <h3>Prospecção &amp; dados</h3>
+        <p>Pipelines em Python que captam, enriquecem e qualificam leads — foi assim que mapeei e priorizei 36 empresas de um setor (ver Projetos).</p>
       </div>
     </div>
   </section>
@@ -330,20 +330,25 @@
 
   <section id="projetos" class="wrap">
     <div class="sec-head reveal">
-      <div class="sec-tag">// building</div>
+      <div class="sec-tag">// projeto</div>
       <div class="sec-title">Projetos</div>
     </div>
-    <div class="empty reveal">
-      <div class="blip">⚡ deploy em andamento</div>
-      <h3>Os primeiros agentes estão saindo do forno.</h3>
-      <p>Projetos de agentes de IA e prospecção automatizada chegam em breve por aqui. Enquanto isso, o código vive no GitHub.</p>
+    <div class="reveal">
+      <div class="card" style="--ac:var(--green)">
+        <div class="ic">python · web scraping · análise de dados</div>
+        <h3>Sistema de Prospecção B2B</h3>
+        <p style="margin-bottom:16px">Pipeline em Python que mapeou <b style="color:var(--text)">36 empresas</b> de um setor inteiro — peças de refrigeração para containers no complexo portuário de Itajaí/SC. Coleta dados públicos, valida CNPJ e localização, e classifica cada lead por porte, aderência ao produto e conflito comercial. De ruído a uma lista priorizada de <b style="color:var(--text)">6 alvos reais</b>, prontos para abordagem.</p>
+        <div class="chips">
+          <span class="chip">Python</span><span class="chip">Web Scraping</span><span class="chip">Enriquecimento de dados</span><span class="chip">Análise de mercado</span>
+        </div>
+      </div>
     </div>
   </section>
 
   <section class="wrap">
     <div class="cta reveal">
       <h2>Vamos construir algo?</h2>
-      <p>Aberto a oportunidades em IA e engenharia de agentes. Dá uma olhada no que estou fazendo.</p>
+      <p>Aberto a oportunidades em IA e engenharia de agentes. Me chama no GitHub pra trocar ideia ou ver o que estou construindo.</p>
       <a class="btn btn-solid" href="https://github.com/Akilla-exe" target="_blank" rel="noopener">github.com/Akilla-exe →</a>
     </div>
   </section>
@@ -352,7 +357,7 @@
 <footer>
   <div class="wrap foot-inner">
     <div class="brand">akilla<span class="dot">.</span></div>
-    <div class="quote">"The best way to predict the future is to invent it." — <b>Alan Kay</b></div>
+    <div class="quote">Aprendo construindo. <b>De JavaScript a agentes de IA.</b></div>
   </div>
 </footer>
 
@@ -360,13 +365,13 @@
 (function(){
   var el = document.getElementById('term');
   var lines = [
-    [['akilla@agent','cy'],[' ~ % ','mut'],['run prospeccao.py','tx']],
-    [['> ','pu'],['agente inicializado ','tx'],['(LangGraph)','mut']],
-    [['· ','mut'],['fontes públicas ','tx'],['(OSINT)','cy'],[' ... ','mut'],['ok','gr']],
-    [['· ','mut'],['enriquecendo dados ','tx'],['... ','mut'],['ok','gr']],
-    [['· ','mut'],['qualificando com LLM ','tx'],['(OpenAI)','pu'],[' ... ','mut'],['ok','gr']],
-    [['> ','pu'],['42 leads qualificados ','tx'],['→ n8n','gr']],
-    [['✓ ','gr'],['concluído em 3.7s','tx']]
+    [['akilla@agent','cy'],[' ~ % ','mut'],['python ver_prospeccao.py','tx']],
+    [['> ','pu'],['carregando base de leads ','tx'],['(CSV)','mut']],
+    [['· ','mut'],['coletando dados públicos ','tx'],['(web)','cy'],[' ... ','mut'],['ok','gr']],
+    [['· ','mut'],['validando CNPJ e localização ','tx'],['... ','mut'],['ok','gr']],
+    [['· ','mut'],['classificando por porte e conflito ','tx'],['... ','mut'],['ok','gr']],
+    [['> ','pu'],['36 empresas mapeadas ','tx'],['→ 6 aprovadas','gr']],
+    [['✓ ','gr'],['prospecção pronta','tx']]
   ];
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
