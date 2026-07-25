@@ -39,6 +39,26 @@
       radial-gradient(600px 500px at 100% 100%, rgba(255,121,198,.07), transparent 70%);
   }
 
+  /* gif de fundo (só no topo) — vidro fosco, some ao rolar */
+  .hero-bg{
+    position:fixed; inset:0; z-index:-2; pointer-events:none;
+    opacity:1; will-change:opacity;
+  }
+  .hero-bg .gif{
+    position:absolute; inset:0;
+    background:url('sarueiBla.gif') center center / cover no-repeat;
+    /* desfoque = "não tão nítido"; brightness escurece pra combinar com o tema */
+    filter:blur(7px) brightness(.55) saturate(.9);
+    transform:scale(1.08); /* esconde as bordas que o blur deixa transparentes */
+  }
+  /* camada de vidro por cima do gif */
+  .hero-bg .glass{
+    position:absolute; inset:0;
+    backdrop-filter:blur(6px);
+    -webkit-backdrop-filter:blur(6px);
+    background:linear-gradient(180deg, rgba(25,26,33,.45), rgba(25,26,33,.78));
+  }
+
   .wrap{max-width:var(--maxw);margin:0 auto;padding-left:24px;padding-right:24px}
 
   /* nav */
@@ -202,6 +222,11 @@
 </style>
 </head>
 <body>
+
+<div class="hero-bg" aria-hidden="true">
+  <div class="gif"></div>
+  <div class="glass"></div>
+</div>
 
 <nav>
   <div class="wrap nav-inner">
@@ -375,6 +400,26 @@
     typeToken();
   }
   setTimeout(typeLine, 500);
+
+  // gif de fundo some ao rolar pra baixo, volta ao subir
+  var heroBg = document.querySelector('.hero-bg');
+  if(heroBg){
+    var ticking = false;
+    function updateBg(){
+      // distância em que o gif termina de sumir (altura da 1ª tela)
+      var fadeEnd = window.innerHeight * 0.85;
+      var op = 1 - (window.scrollY / fadeEnd);
+      if(op < 0) op = 0; if(op > 1) op = 1;
+      heroBg.style.opacity = op;
+      ticking = false;
+    }
+    function onScroll(){
+      if(!ticking){ window.requestAnimationFrame(updateBg); ticking = true; }
+    }
+    window.addEventListener('scroll', onScroll, {passive:true});
+    window.addEventListener('resize', updateBg);
+    updateBg();
+  }
 
   // scroll reveal (com rede de segurança: nunca deixa conteúdo invisível)
   var reveals = document.querySelectorAll('.reveal');
