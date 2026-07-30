@@ -88,11 +88,12 @@
   .hero{padding:76px 0 64px;display:grid;grid-template-columns:1fr 1.05fr;gap:48px;align-items:center}
   @media(max-width:900px){.hero{grid-template-columns:1fr;padding:48px 0 40px}}
   .eyebrow{
-    font-family:var(--mono);font-size:.8rem;color:var(--cyan);
-    text-transform:uppercase;letter-spacing:.18em;margin-bottom:20px;
-    display:flex;align-items:center;gap:10px;
+    font-family:var(--mono);font-size:.72rem;color:var(--cyan);
+    text-transform:uppercase;letter-spacing:.09em;margin-bottom:20px;
+    display:flex;align-items:flex-start;gap:10px;line-height:1.5;
   }
-  .eyebrow::before{content:"";width:28px;height:1px;background:var(--cyan)}
+  .eyebrow::before{content:"";width:28px;height:1px;background:var(--cyan);margin-top:.62em;flex-shrink:0}
+  @media(max-width:420px){.eyebrow{font-size:.66rem;letter-spacing:.06em}}
   h1{
     font-family:var(--display);font-weight:700;font-size:clamp(2.6rem,6vw,4.2rem);
     line-height:1.02;letter-spacing:-.02em;margin-bottom:20px;
